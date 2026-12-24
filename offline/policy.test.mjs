@@ -16,7 +16,9 @@ test("only the offline entry points are executable", () => {
   assert.equal(native.length, 1);
   assert.match(native[0].src_path, /offline\.rs$/);
   assert.match(targets("artcraft").find(t => t.name === "artcraft_app_lib").src_path, /offline\.rs$/);
-  assert.doesNotMatch(read(desktop + "src/offline.rs"), /\.plugin\(|\.invoke_handler\(/);
+  const shell = read(desktop + "src/offline.rs");
+  assert.doesNotMatch(shell, /\.plugin\(/);
+  assert.deepEqual(shell.match(/\.invoke_handler.*$/gm), [".invoke_handler(tauri::generate_handler![save_png])"]);
 });
 
 test("the shell and canvas deny network connections", () => {

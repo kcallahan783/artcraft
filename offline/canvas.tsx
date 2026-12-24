@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type Konva from "konva";
 import { PaintSurface, BG_LAYER_ID, DRAW_LAYER_ID } from "../frontend/libs/components/pagedraw/src/lib/PaintSurface";
 import { useSceneStore } from "../frontend/libs/components/pagedraw/src/lib/stores/SceneState";
@@ -33,11 +33,12 @@ function openImage(file?: File) {
 
 function Canvas() {
   const scene = useSceneStore();
+  const [message, setMessage] = useState("");
   const stageRef = useRef<Konva.Stage>(null);
   const transformers = useRef<Record<string, Konva.Transformer>>({});
   const base = useRef<Konva.Image>(null);
 
-  function save() {
+  async function save() {
     const stage = stageRef.current;
     if (!stage) return;
     const canvas = document.createElement("canvas");
@@ -52,6 +53,19 @@ function Canvas() {
         x: stage.x(), y: stage.y(), width: width * stage.scaleX(),
         height: height * stage.scaleY(), pixelRatio: 1 / stage.scaleX(),
       }), 0, 0);
+    }
+    const native = (window as Window & {
+      __TAURI_INTERNALS__?: { invoke: (cmd: string, args: { encoded: string }) => Promise<string> };
+    }).__TAURI_INTERNALS__;
+    if (native) {
+      try {
+        const encoded = canvas.toDataURL("image/png").split(",")[1];
+        const path = await native.invoke("save_png", { encoded });
+        setMessage("Saved to " + path);
+      } catch (error) {
+        setMessage("Save failed — " + String(error));
+      }
+      return;
     }
     canvas.toBlob(blob => {
       if (!blob) return;
@@ -80,6 +94,7 @@ function Canvas() {
       <button onClick={() => scene.deleteSelectedItems()}>Delete</button>
       <button onClick={save}>Save PNG</button>
     </header>
+    {message && <output role="status" style={{ padding: "8px 16px", overflowWrap: "anywhere" }}>{message}</output>}
     <main><PaintSurface drawNodes={scene.drawNodes} inpaintLineNodes={[]}
       selectedNodeIds={scene.selectedNodeIds} activeTool={scene.activeTool}
       brushColor={scene.brushColor} brushSize={scene.brushSize} eraserSize={scene.brushSize}

@@ -27,4 +27,5 @@ default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
 
 [dependencies]
+base64.workspace = true
 tauri = { version = "=2.11.2", features = ["custom-protocol"] }

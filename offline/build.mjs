@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 mkdirSync("dist", { recursive: true });
 await build({
+  absWorkingDir: process.cwd(),
   entryPoints: ["canvas.tsx"],
   outfile: "dist/canvas.js",
   bundle: true,

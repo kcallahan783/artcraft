@@ -2,7 +2,7 @@
 
 Both desktop names now launch one local drawing workspace built from ArtCraft's PaintSurface and SceneState. Draw, erase, add shapes, open local PNG, JPEG or WebP images and export PNG. The former Rust API client interface, hosted gallery, accounts, credits, cloud generation, remote models, video, 3D and provider integrations are unavailable. There is no local replacement for cloud inference. The upstream README and original studio sources remain for reference.
 
-The desktop compiles a separate entry point. It registers no application commands, opener, HTTP, upload, account, update or provider plugins. It does not import saved cookies. The bundled page forbids network connections and remote scripts. The shell restricts navigation and denies new windows. The two launchers share this policy. No preference or environment variable enables online mode. Retire old builds and remove any existing tokens separately according to your retention policy.
+The desktop compiles a separate entry point. The only application command writes a new PNG under the app’s local Exports directory and displays the saved path. It accepts no user-supplied filename or URL. There are no opener, HTTP, upload, account, update or provider plugins. It does not import saved cookies. The bundled page forbids network connections and remote scripts. The shell restricts navigation and denies new windows. The two launchers share this policy. No preference or environment variable enables online mode. Retire old builds and remove any existing tokens separately according to your retention policy.
 
 ## Stage once on a trusted connected builder
 
