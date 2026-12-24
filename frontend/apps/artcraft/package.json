@@ -12,11 +12,11 @@
     }
   },
   "scripts": {
-    "build": "vite build",
-    "preview": "vite preview --port 8080",
-    "dev": "echo 'artcraft' && vite dev",
-    "production-preview": "echo 'artcraft dev with production preview' && vite build --debug --emptyOutDir --logLevel info && vite preview --port 5173",
-    "staging-build": "vite build",
+    "build": "node ../../../offline/build.mjs",
+    "preview": "node ../../../offline/build.mjs",
+    "dev": "node ../../../offline/build.mjs",
+    "production-preview": "node ../../../offline/build.mjs",
+    "staging-build": "node ../../../offline/build.mjs",
     "lint": "eslint --ignore-path .gitignore --cache --cache-location ./node_modules/.cache/eslint playground/* .",
     "typecheck": "tsc",
     "chromatic": "npx chromatic --project-token=chpt_0945f90d5d3626c",

@@ -105,3 +105,9 @@ windows/sqlite/sqlite3.lib
 crates/desktop/src-tauri/*.dll
 windows_dlls/
 
+/offline/dist/
+/offline/node_modules/
+
+/offline-vendor/
+/.cargo/vendor.toml
+/offline-cache/
